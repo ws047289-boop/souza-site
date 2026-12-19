@@ -1,0 +1,757 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #050505;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* Fundo animado */
+
+
+#fundo {
+    position: fixed ! important;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    display: block;
+    z-index: -2;
+}
+
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.68),
+            rgba(0, 0, 0, 0.82)
+        ),
+        radial-gradient(
+            circle,
+            transparent 20%,
+            rgba(0, 0, 0, 0.65) 100%
+        );
+    z-index: -1;
+}
+
+body.entrou .overlay {
+    animation: brilhoVermelho 2s ease-in-out;
+}
+
+@keyframes brilhoVermelho {
+    0% {
+        box-shadow: inset 0 0 0 rgba(229, 9, 32, 0);
+    }
+    50% {
+        box-shadow: inset 0 0 180px rgba(229, 9, 32, 0.25);
+    }
+    100% {
+        box-shadow: inset 0 0 0 rgba(229, 9, 32, 0);
+    }
+}
+
+/* Conteúdo principal */
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 50px 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+}
+
+/* Perfil */
+
+.profile {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.profile img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #e50920;
+    box-shadow: 0 0 25px #e50920;
+}
+
+.profile h1 {
+    margin-top: 15px;
+    font-size: 48px;
+    letter-spacing: 8px;
+    text-shadow: 0 0 20px #e50920;
+}
+
+.profile p {
+    color: #ff3348;
+    letter-spacing: 3px;
+    margin: 10px;
+}
+
+.profile span {
+    color: #aaa;
+    font-size: 14px;
+}
+
+/* Redes sociais */
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    margin: 25px auto 0;
+    width: 100%;
+    flex-wrap: wrap;
+}
+
+.social-links a {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #111;
+    border: 1px solid #333;
+    border-radius: 50%;
+    transition: 0.3s ease;
+}
+
+.social-links img {
+    width: 25px;
+    height: 25px;
+    transition: 0.3s ease;
+}
+
+.social-links a:hover {
+    background: #ff0000 !important;
+    border: 1px solid #ff2020 !important;
+    box-shadow: 0 0 25px #ff0000, 0 0 45px #ff0000 !important;
+    transform: translateY(-6px) scale(1.08);
+}
+
+.social-links a:hover img {
+    transform: scale(1.15);
+}
+
+/* Música */
+
+#musicButton {
+    margin-top: 25px;
+    padding: 12px 25px;
+    border: 1px solid #e50920;
+    border-radius: 30px;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+    letter-spacing: 2px;
+}
+
+#musicButton:hover {
+    background: #e50920;
+    box-shadow: 0 0 20px #e50920;
+}
+
+/* Celular */
+
+@media (max-width: 480px) {
+    body {
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .container {
+    width: 100%;
+    max-width: 1100px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 50px 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+}
+
+    .profile {
+        margin-bottom: 20px;
+    }
+
+    .profile h1 {
+        font-size: 38px;
+        letter-spacing: 5px;
+    }
+
+    .profile img {
+        width: 100px;
+        height: 100px;
+    }
+
+    .profile p {
+        font-size: 12px;
+        letter-spacing: 2px;
+    }
+
+    .social-links {
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .social-links a {
+        width: 48px;
+        height: 48px;
+    }
+
+    .social-links img {
+        width: 22px;
+        height: 22px;
+    }
+
+    #musicButton {
+        font-size: 12px;
+    }
+
+}
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.profile {
+    animation: aparecer 1s ease forwards;
+}
+
+.social-links {
+    animation: aparecer 1.4s ease forwards;
+}
+
+#musicButton {
+    animation: aparecer 1.8s ease forwards;
+}
+/* PLAYER DE MUSICA */
+
+.music-player {
+    width: 320px;
+    max-width: 90vw;
+    margin: 20px auto 0;
+    align-self: center;
+    padding: 16px;
+    background: rgba(10, 10, 10, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 18px;
+    backdrop-filter: blur(12px);
+}
+
+.music-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    justify-content: flex-start;
+    margin-bottom: 12px;
+}
+
+.music-cover {
+    width: 75px;
+    height: 75px;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, #e50920, #300000);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+}
+
+.music-info h3 {
+    letter-spacing: 2px;
+    font-size: 15px;
+}
+
+.music-info p {
+    color: #aaa;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.music-progress {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+    font-size: 11px;
+    color: white;
+}
+
+#progress {
+    flex: 1;
+    accent-color: #e50920;
+    cursor: pointer;
+    min-width: 0;
+}
+
+.music-controls {
+    display: flex;
+    justify-content: center;
+    margin-top: 12px;
+}
+
+#musicButton {
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background: #e50920;
+    color: white;
+    font-size: 19px;
+    cursor: pointer;
+}
+
+#musicButton:hover {
+    background: #ff3348;
+    box-shadow: 0 0 18px #e50920;
+}
+/* CONTROLE DE VOLUME */
+
+.volume-control {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.volume-control span {
+    font-size: 15px;
+}
+
+#volume {
+    width: 130px;
+    accent-color: #e50920;
+    cursor: pointer;
+}
+/* ANIMAÇÃO DA CAPA */
+
+.music-cover {
+    animation: girarCapa 8s linear infinite;
+    animation-play-state: paused;
+}
+
+.music-cover.tocando {
+    animation-play-state: running;
+}
+
+@keyframes girarCapa {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+.music-hint {
+    color: #ff3348;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-align: center;
+    margin-top: 12px;
+    margin-bottom: 10px;
+    animation: pulsar 1.5s infinite;
+}
+
+@keyframes pulsar {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.4;
+    }
+}
+/* EFEITO NEON DO PLAYER */
+.music-cover.tocando {
+    box-shadow:
+        0 0 10px #e50920,
+        0 0 20px #e50920,
+        0 0 35px rgba(229, 9, 32, 0.7);
+
+    transition: box-shadow 0.3s ease;
+}
+.music-player.tocando {
+    animation: pulsarPlayer 2s infinite;
+}
+
+@keyframes pulsarPlayer {
+    0%, 100% {
+        box-shadow: 0 0 8px rgba(229, 9, 32, 0.3);
+    }
+
+    50% {
+        box-shadow: 0 0 25px rgba(229, 9, 32, 0.8);
+    }
+}
+/* EFEITO NEON NAS REDES SOCIAIS */
+.social-links a {
+    transition: 0.3s ease;
+}
+
+.social-links a:hover {
+    transform: translateY(-6px) scale(1.12);
+    box-shadow: 0 0 12px #e50920,
+                0 0 25px rgba(229, 9, 32, 0.7);
+    border-color: #e50920;
+}
+
+.social-links a img {
+    transition: 0.3s ease;
+}
+
+.social-links a:hover img {
+    filter: drop-shadow(0 0 5px #ff3348);
+}
+#music {
+    display: none;
+}
+
+#musicButton {
+    width: 46px;
+    height: 46px;
+    border: 2px solid #e50920;
+    border-radius: 50%;
+    background: #101010;
+    color: #ffffff;
+    font-size: 19px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 18px auto 0;
+    cursor: pointer;
+    box-shadow: 0 0 12px rgba(229, 9, 32, 0.25);
+    transition: all 0.25s ease;
+}
+
+#musicButton {
+    width: 46px;
+    height: 46px;
+    border: 2px solid #e50920;
+    border-radius: 50%;
+    background: #101010 !important;
+    color: #ffffff !important;
+    font-size: 19px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 18px auto 0;
+    cursor: pointer;
+    outline: none !important;
+    box-shadow: 0 0 12px rgba(229, 9, 32, 0.35) !important;
+    text-shadow: none !important;
+    appearance: none;
+    -webkit-appearance: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: all 0.25s ease;
+}
+
+#musicButton:hover {
+    background: #e50920 !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 18px rgba(229, 9, 32, 0.7) !important;
+    transform: scale(1.08);
+}
+
+#musicButton:focus,
+#musicButton:focus-visible,
+#musicButton:active {
+    outline: none !important;
+    background: #101010 !important;
+    color: #ffffff !important;
+    border-color: #e50920 !important;
+    box-shadow: 0 0 15px rgba(229, 9, 32, 0.5) !important;
+    filter: none !important;
+}
+
+#musicButton,
+#musicButton * {
+    accent-color: #e50920 !important;
+    -webkit-tap-highlight-color: transparent !important;
+}
+#telaEntrada {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(2px);
+    cursor: pointer;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.entrada-conteudo {
+    text-align: center;
+    color: white;
+}
+
+.entrada-conteudo h1 {
+    font-size: 55px;
+    letter-spacing: 8px;
+    text-shadow: 0 0 20px #e50920;
+}
+
+.entrada-conteudo p {
+    display: inline-block;
+    color: white;
+    font-size: 16px;
+    letter-spacing: 5px;
+    border: 1px solid #e50920;
+    padding: 12px 30px;
+    box-shadow: 0 0 15px rgba(229, 9, 32, 0.5);
+    animation: pulsarEntrada 1.5s infinite;
+}
+
+@keyframes pulsarEntrada {
+    50% {
+        opacity: 0.5;
+        box-shadow: 0 0 25px #e50920;
+    }
+}
+
+#telaEntrada.saindo {
+    opacity: 0;
+    visibility: hidden;
+}
+body:not(.entrou) .container {
+    visibility: hidden;
+}
+
+body.entrou .container {
+    visibility: visible;
+}
+.music-cover {
+    overflow: hidden;
+    border-radius: 50%;
+    position: relative;
+    box-shadow: 0 0 12px rgba(229, 9, 32, 0.4);
+}
+
+.music-cover img {
+    filter: brightness(0.75) contrast(1.15);
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 35%;
+    border-radius: 50%;
+    display: block;
+}
+
+.music-cover.tocando img {
+    animation: girarCapa 12s linear infinite;
+}
+
+@keyframes girarCapa {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+#particulas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 2;
+}
+
+.particula {
+    position: absolute;
+    bottom: -10px;
+    width: 3px;
+    height: 3px;
+    background: #e50920;
+    border-radius: 50%;
+    box-shadow: 0 0 6px #e50920;
+    animation: subirParticula linear infinite;
+    opacity: 0.6;
+}
+
+
+@keyframes subirParticula {
+    from {
+        transform: translateY(0);
+        opacity: 0;
+    }
+    20% {
+        opacity: 0.8;
+    }
+    to {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+body.entrou .container {
+    animation: entradaSite 1.2s ease both;
+}
+
+@keyframes entradaSite {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.particula-mouse {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    background: #e50920;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    box-shadow: 0 0 12px #e50920;
+    animation: sumirParticula 0.7s ease-out forwards;
+}
+
+@keyframes sumirParticula {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: scale(0);
+    }
+}
+html {
+    cursor: crosshair;
+}
+
+a, button, #telaEntrada {
+    cursor: pointer;
+}
+html, body, a, button, #telaEntrada {
+    cursor: none !important;
+}
+
+#cursor-personalizado {
+    position: fixed;
+    width: 22px;
+    height: 22px;
+    border: 2px solid #e50920;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 10000;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 10px #e50920;
+}
+
+#cursor-personalizado span {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: #e50920;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+.status-souza {
+    margin-top: 18px;
+    padding: 10px 16px;
+    background: rgba(10, 10, 10, 0.75);
+    border: 1px solid rgba(229, 9, 32, 0.5);
+    border-radius: 10px;
+    color: white;
+    font-size: 12px;
+    letter-spacing: 2px;
+    box-shadow: 0 0 15px rgba(229, 9, 32, 0.15);
+}
+
+.status-ponto {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #e50920;
+    border-radius: 50%;
+    margin-right: 7px;
+    box-shadow: 0 0 10px #e50920;
+    animation: pulsarStatus 1.2s infinite;
+}
+
+#relogio {
+    margin-left: 12px;
+    color: #e50920;
+}
+
+.status-souza p {
+    margin: 7px 0 0;
+    color: #e50920;
+    font-size: 10px;
+}
+
+@keyframes pulsarStatus {
+    50% {
+        opacity: 0.3;
+    }
+}
+.share-container {
+    width: 100%;
+    flex: 0 0 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 18px 0;
+}
+
+#shareButton {
+    background: rgba(10, 10, 10, 0.85);
+    color: #fff;
+    border: 1px solid #e50920;
+    border-radius: 30px;
+    padding: 11px 22px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    box-shadow: 0 0 12px rgba(229, 9, 32, 0.25);
+    transition: 0.3s ease;
+}
+
+#shareButton:hover {
+    background: #e50920;
+    box-shadow: 0 0 18px rgba(229, 9, 32, 0.6);
+    transform: translateY(-2px);
+}
+
+#shareButton:hover {
+    background: #e50920;
+    box-shadow: 0 0 20px rgba(229, 9, 32, 0.7);
+    transform: scale(1.05);
+}

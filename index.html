@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOUZA | Official</title>
+    <meta property="og:title" content="SOUZA | Official">
+<meta property="og:description" content="Site oficial SOUZA | Gamer • Streamer • Brasil">
+<meta property="og:image" content="https://ws047289-boop.github.io/souza-site/imagens/Logo%20Souza%20em%20Vermelho%20e%20Preto.png">
+<meta property="og:url" content="https://ws047289-boop.github.io/souza-site/">
+<meta property="og:type" content="website">
+
+<meta name="twitter:card" content="summary_large_image">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="favicon.png?v=2">
+</head>
+
+<body>
+    <div id="cursor-personalizado">
+    <span></span>
+</div>
+    <div id="telaEntrada">
+    <div class="entrada-conteudo">
+        <h1>SOUZA</h1>
+        <p>ACESSAR</p>
+    </div>
+</div>
+    
+<video autoplay muted loop playsinline id="fundo">
+    <source src="videos/fundo.mp4" type="video/mp4">
+</video>
+
+
+    <div class="overlay"></div>
+    <div id="particulas"></div>
+
+    <main class="container">
+
+        <div class="profile">
+            <img src="imagens/perfil.png" alt="Foto Souza">
+
+            <h1>SOUZA</h1>
+
+            <p>GAMER • STREAMER • BRASIL</p>
+
+            <span>Quem para, perde. Eu sigo em frente.</span>
+            <div class="status-souza">
+    <span class="status-ponto"></span>
+    <span>SOUZA ONLINE</span>
+    <span id="relogio">00:00:00</span>
+    <p>ACESSO AUTORIZADO</p>
+</div>
+        </div>
+
+        <div class="social-links">
+    <a href="https://twitch.tv/souza_00191" target="_blank" title="Twitch">
+        <img src="https://cdn.simpleicons.org/twitch/ffffff" alt="Twitch">
+    </a>
+
+    <a href="https://tiktok.com/@souza_00191" target="_blank" title="TikTok">
+        <img src="https://cdn.simpleicons.org/tiktok/ffffff" alt="TikTok">
+    </a>
+
+    <a href="https://kick.com/souza_00191" target="_blank" title="Kick">
+        <img src="https://cdn.simpleicons.org/kick/ffffff" alt="Kick">
+    </a>
+
+    <a href="https://discord.com/users/1055590143609798656" target="_blank" title="Discord">
+        <img src="https://cdn.simpleicons.org/discord/ffffff" alt="Discord">
+    </a>
+
+    <a href="https://open.spotify.com/user/31y5nbm7qtwkla2ymcx2tqg37w3m" target="_blank" title="Spotify">
+        <img src="https://cdn.simpleicons.org/spotify/ffffff" alt="Spotify">
+            </a> <!-- Spotify -->
+</div> <!-- Fecha social-links -->
+
+        <div class="music-player">
+            <p class="music-hint" id="musicHint"
+                 🎧 CLIQUE PARA ATIVAR A MÚSICA
+        </p>    
+
+    <div class="music-info">
+        <div class="music-cover">
+    <img src="imagens/capa-souza.jpg" alt="Capa Souza">
+
+        </div>
+
+        <div class="music-text">
+            <h3>SOUZA</h3>
+            <p>Minha playlist</p>
+        </div>
+    </div>
+
+    <div class="music-progress">
+        <span id="currentTime">0:00</span>
+        <input type="range" id="progress" value="0" min="0" max="100">
+        <span id="duration">0:00</span>
+    </div>
+
+    <div class="volume-control">
+    <span>🔈</span>
+    <input
+        type="range"
+        id="volume"
+        min="0"
+        max="100"
+        value="8"
+    >
+    <span>🔊</span>
+</div>
+
+<div class="music-controls">
+    <button id="musicButton">▶️</button>
+</div>
+
+    <audio id="music" loop preload="metadata">
+    <source src="musicas/musica.mp3" type="audio/mpeg">
+</audio>
+
+</div>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
