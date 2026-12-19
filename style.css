@@ -56,12 +56,17 @@ body.entrou .overlay {
 /* Conteúdo principal */
 
 .container {
+    width: 100%;
+    max-width: 1100px;
     min-height: 100vh;
+    margin: 0 auto;
+    padding: 50px 25px;
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
-    padding: 20px;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
 }
 
 /* Perfil */
@@ -104,8 +109,10 @@ body.entrou .overlay {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 18px;
-    margin-top: 30px;
+    gap: 14px;
+    margin: 25px auto 0;
+    width: 100%;
+    flex-wrap: wrap;
 }
 
 .social-links a {
@@ -164,9 +171,18 @@ body.entrou .overlay {
     }
 
     .container {
-        padding: 30px 15px;
-        min-height: 100vh;
-    }
+    width: 100%;
+    max-width: 1100px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 50px 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+}
 
     .profile {
         margin-bottom: 20px;
@@ -234,7 +250,8 @@ body.entrou .overlay {
 .music-player {
     width: 320px;
     max-width: 90vw;
-    margin-top: 20px;
+    margin: 20px auto 0;
+    align-self: center;
     padding: 16px;
     background: rgba(10, 10, 10, 0.75);
     border: 1px solid rgba(255, 255, 255, 0.15);
@@ -699,23 +716,32 @@ html, body, a, button, #telaEntrada {
     }
 }
 .share-container {
+    width: 100%;
+    flex: 0 0 100%;
     display: flex;
     justify-content: center;
-    margin: 22px 0;
+    align-items: center;
+    margin: 18px 0;
 }
 
 #shareButton {
-    background: #101010;
+    background: rgba(10, 10, 10, 0.85);
     color: #fff;
     border: 1px solid #e50920;
-    border-radius: 25px;
-    padding: 12px 25px;
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 1px;
+    border-radius: 30px;
+    padding: 11px 22px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
     cursor: pointer;
+    box-shadow: 0 0 12px rgba(229, 9, 32, 0.25);
     transition: 0.3s ease;
-    box-shadow: 0 0 10px rgba(229, 9, 32, 0.25);
+}
+
+#shareButton:hover {
+    background: #e50920;
+    box-shadow: 0 0 18px rgba(229, 9, 32, 0.6);
+    transform: translateY(-2px);
 }
 
 #shareButton:hover {
