@@ -698,3 +698,28 @@ html, body, a, button, #telaEntrada {
         opacity: 0.3;
     }
 }
+.share-container {
+    display: flex;
+    justify-content: center;
+    margin: 22px 0;
+}
+
+#shareButton {
+    background: #101010;
+    color: #fff;
+    border: 1px solid #e50920;
+    border-radius: 25px;
+    padding: 12px 25px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    box-shadow: 0 0 10px rgba(229, 9, 32, 0.25);
+}
+
+#shareButton:hover {
+    background: #e50920;
+    box-shadow: 0 0 20px rgba(229, 9, 32, 0.7);
+    transform: scale(1.05);
+}
